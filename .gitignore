@@ -1,34 +1,132 @@
-# Gradle files
-.gradle/
-build/
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pozivnica</title>
 
-# Local configuration file (sdk path, etc)
-local.properties
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;500&display=swap');
 
-# Log/OS Files
-*.log
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #f7efe5, #e3d5c3);
+  color: #3b2f2f;
+  text-align: center;
+}
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 20px;
+  animation: fadeIn 2s ease;
+}
 
-# Keystore files
-*.jks
-*.keystore
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 15px;
+}
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+.subtitle {
+  font-size: 18px;
+  margin-bottom: 40px;
+}
 
-# Android Profiling
-*.hprof
+.card {
+  background: rgba(255,255,255,0.8);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 420px;
+  margin: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.highlight {
+  font-weight: 500;
+}
+
+.countdown {
+  margin-top: 25px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+button {
+  margin-top: 25px;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #3b2f2f;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #5a4747;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>Dobrodošli</h1>
+  <div class="subtitle">Pozivamo Vas na proslavu</div>
+
+  <div class="card">
+    <p class="highlight">🎉 Svečani događaj</p>
+    <p>📅 Datum: <strong>20. april 2026.</strong></p>
+    <p>⏰ Vreme: <strong>18:00</strong></p>
+    <p>📍 Lokacija: <strong>Restoran "Primer"</strong></p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="alert('Molimo potvrdite dolazak 😊')">
+      Potvrdi dolazak
+    </button>
+  </div>
+</section>
+
+<script>
+const eventDate = new Date("April 20, 2026 18:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = eventDate - now;
+
+  if (distance < 0) {
+    document.getElementById("countdown").innerHTML = "Događaj je počeo 🎉";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+  document.getElementById("countdown").innerHTML =
+    `⏳ Počinje za ${days} dana ${hours}h ${minutes}min`;
+}, 1000);
+</script>
+
+</body>
+</html>
